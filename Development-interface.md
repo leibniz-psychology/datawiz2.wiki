@@ -6,7 +6,7 @@ Projects get complex pretty fast and with more complexity, grows the number of c
 
 ### Variable section
 
-At the top of the file you find all variables defined.
+At the top of the file you find all variables defaults. If you create a file called `makevars` you can set your own values for those.
 
 ### Interface section
 
