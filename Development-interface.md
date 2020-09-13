@@ -28,18 +28,18 @@ After the project is cloned from github, every developer needs to install all de
 
 A typical symfony application has many tasks before a change is actually visible. If you change a Entity, you will need a migration. If you wanna have fixtures (and we absolutely want them) you need to reapply your fixtures and maybe even change them. All this should run in order and before you start your development server. With this target you need only one command to run everything, even the steps i didn't mentioned here. You don't even need to worry about performance, under the hood everything that was applied is marked and `make` is smart enough to run a command only if changes occured.
 
-### test
+### Tests
 
 The simplest target yet. It just runs `phpunit` for you and it has the position of the config file, so your first level in the project is tidy and your test command is short. This target will most likely be split in the future to accomplish a more granular call of test cases.
 
-### migration
+### Migrations
 
 Here comes the secret of a `makefile`. You can have a target be dependend of another target and in the background, both the run and this target have the same execution. This is just a more convinient command to run a migration without doing everything else.
 
-### fixtures
+### Fixtures
 
 This is essentially the same as the migration target and needs no more explanation.
 
-### clean
+### Clean
 
 You maybe encouter an error that should not happen, you maybe change the `make install` command and wanna see if you broke something. For this case you need to remove everything done by the previous command and go back to the files which should be into source control. With this target you accomplish exactly that.
