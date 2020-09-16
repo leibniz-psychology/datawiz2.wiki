@@ -40,6 +40,14 @@ Here comes the secret of a `makefile`. You can have a target be dependend of ano
 
 This is essentially the same as the migration target and needs no more explanation.
 
+### Inventories
+
+We decided to not commit any ip-adresses into version control, yet you need a inventory to run ansible. An inventory is jsut a list of machines to which you wanna apply your playbook to. For DataWiz we need multiple inventories. They are created for specific use cases such as a deployment to the zpid intern test server or to deploy to production. This target allows you to create your inventories out of values from your `makevars` file. This way no adress is shared over github and you can easily update those inventories with one configuration file only.
+
+### Deploy
+
+This simply runs the playbook in `infrstructure/` and uses your predefined inventory to choose the machine. It also creates the inventories, if there are not found.  
+
 ### Clean
 
-You maybe encouter an error that should not happen, you maybe change the `make install` command and wanna see if you broke something. For this case you need to remove everything done by the previous command and go back to the files which should be into source control. With this target you accomplish exactly that.
+You maybe encouter an error that should not happen, you maybe change the `make install` command and wanna see if you broke something. For this case you need to remove everything done by the previous commands and go back to the files which should be into source control. With this target you accomplish exactly that.
