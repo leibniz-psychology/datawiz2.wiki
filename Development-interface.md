@@ -46,7 +46,7 @@ We decided to not commit any ip-adresses into version control, yet you need a in
 
 ### Deploy
 
-This simply runs the playbook in `infrstructure/` and uses your predefined inventory to choose the machine. It also creates the inventories, if there are not found.  
+This simply runs the playbook in `infrastructure/` and uses your predefined inventory to choose the machine. It also creates the inventories, if there are not found.  
 
 ### Clean
 
