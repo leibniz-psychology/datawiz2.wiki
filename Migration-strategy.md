@@ -1,0 +1,1 @@
+# What is a migrations in Symfony?
