@@ -25,7 +25,7 @@
 If you are stuck on Windows, it's best to use the Windows Subsystem for Linux (WSL) for PHP and DataWiz development.
 
 - Install WSL as shown on the [Microsoft documentation pages about WSL](https://docs.microsoft.com/en-us/windows/wsl/install-win10). Make sure to enable **WSL version 2** and choose **Ubuntu 20.04 LTS** as the Linux distribution
-- Once WSL is up and running, start a WSL shell and proceed with the installation instructions for Ubuntu
+- Once WSL is up and running, start a WSL shell and proceed with the [installation instructions for Ubuntu](#Ubuntu)
 - There's one caveat. To browse the secure version of DataWiz in development, you need to import the symfony certificate:
 
   - First create the symfony certificate
