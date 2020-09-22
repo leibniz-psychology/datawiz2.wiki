@@ -1,4 +1,26 @@
-# DataWiz on Windows
+## Mac
+
+## Ubuntu
+
+- Install dependencies with apt
+
+  ```sh
+  sudo apt install make php php-fpm php-xml php-xdebug php-apcu php-sqlite3 php-curl php-gd composer nodejs npm libnss3-tools git
+  ```
+
+- Install the Symfony Command Line Interface (CLI)
+
+  For detailed installation instructions see <https://symfony.com/download>.
+
+  - Quick install:
+
+  ```sh
+  wget https://get.symfony.com/cli/installer -O - | bash
+  # Make your shell find the symfony binary, e.g.
+  mkdir -p ~/.local/bin && ln -sf ~/.symfony/bin/symfony ~/.local/bin/
+  ```
+
+## Windows
 
 If you are stuck on Windows, it's best to use the Windows Subsystem for Linux (WSL) for PHP and DataWiz development.
 
@@ -23,7 +45,7 @@ If you are stuck on Windows, it's best to use the Windows Subsystem for Linux (W
   - Firefox users must install the certificate into the browser's certificate keychain
   - Now you can access the DataWiz application securely at <https://localhost:8000>.
 
-## Why using the Windows Subsystem for Linux?
+### Why using the Windows Subsystem for Linux?
 
 DataWiz as application is heavily dependent on unix tools.
 This is based on the background of the maintainers of this current itereation of the project.
