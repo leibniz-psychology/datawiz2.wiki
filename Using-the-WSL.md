@@ -8,14 +8,14 @@ If you are stuck on Windows, it's best to use the Windows Subsystem for Linux (W
 
   - First create the symfony certificate
 
-    ```
+    ```sh
     symfony server:ca:install
     ```
 
   - Then copy the certificate to a folder your Windows installation has access to. Let's pick your Desktop. Below replace `YOUR_WINDOWS_USERNAME` with your own Windows Username.
 
-    ```
-    	cp /usr/local/share/ca-certificates/Symfony_dev_CA_*.crt /mnt/c/Users/YOUR_WINDOWS_USERNAME/Desktop/
+    ```sh
+    cp /usr/local/share/ca-certificates/Symfony_dev_CA_*.crt /mnt/c/Users/YOUR_WINDOWS_USERNAME/Desktop/
     ```
 
   - On your Windows desktop you will then find a certificate file called something like `Symfony_dev_CA_123456789012345678901234567890123456789.crt` (on your computer the digits at the end of the filename will vary). Install it for the **current user** and choose the following certification store: **Trusted Root Certification Authorities** store
