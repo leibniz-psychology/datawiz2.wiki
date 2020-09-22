@@ -19,6 +19,11 @@
   # Make your shell find the symfony binary, e.g.
   mkdir -p ~/.local/bin && ln -sf ~/.symfony/bin/symfony ~/.local/bin/
   ```
+- Install the symfony SSL certificates for Chrome and Firefox browsers
+
+  ```sh
+  symfony server:ca:install
+  ```
 
 ## Windows
 
