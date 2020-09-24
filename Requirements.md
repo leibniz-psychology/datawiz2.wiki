@@ -1,5 +1,26 @@
 ## Mac
 
+- Install dependencies with homebrew
+  ```sh
+  brew install php nodejs core-utils make git composer
+  ```
+- Install the Symfony Command Line Interface (CLI)
+
+  For detailed installation instructions see <https://symfony.com/download>.
+
+  - Quick install:
+
+  ```sh
+  wget https://get.symfony.com/cli/installer -O - | bash # This should still work, because bash is still preinstalled
+  # Make your shell find the symfony binary, e.g.
+  mkdir -p ~/.local/bin && ln -sf ~/.symfony/bin/symfony ~/.local/bin/
+  ```
+- Install the symfony SSL certificates for Chrome and Firefox browsers
+
+  ```sh
+  symfony server:ca:install
+  ```
+
 ## Ubuntu
 
 - Install dependencies with apt
