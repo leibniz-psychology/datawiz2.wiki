@@ -49,3 +49,16 @@ We decided to not commit any ip-addresses into version control, yet you need an 
 
 ### Deploy
 This simply runs the playbook in `infrastructure/` and uses your predefined inventory to choose the machine. It also creates the inventories, if there are not found. 
+
+# Caveats modifying the `makefile`
+
+## Pipes
+If you wanna pipe `stout` and `sterr` away to maintain a clearer output of your targets, you will most likely use `&>`. This however can lead to problems, if the shell `make` runs your commands in an shell which uses strict POSIX syntax. Your `bash` compliant pipe will result in background tasks (caused by the `&`) and it will be a mess.  To prevent such issues, please use `command > /dev/null 2>&1`.
+
+```shell
+# Example:
+# Prevent this:
+npm install &> /dev/null # messy output, out of executionorder
+# Do that:
+npm install > /dev/null 2>&1 # execute npm install without any output
+```
