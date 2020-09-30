@@ -17,7 +17,7 @@ If you find any mistakes, please open an issue.
 - Michael Bosnjak
 - Erich Weichselgartner
 
-## Authors DataWiz 1
+## Authors [DataWiz](https://github.com/ZPID/DataWiz) 1
 
 ### Code
 - Ronny Bölter
