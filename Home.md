@@ -3,6 +3,26 @@ This wiki is intended to give you more information about the DataWiz codebase.
 All critical inventions made between january 2020 and december 2021 will be gathered here.
 The purpose of everything you read here, is to guide your understanding of why the code looks a certain way.
 It is a more explizit way of retaining the thinking behind everything this repository contains.
-Of course, no documentation is perfect and there will be outdated information at some time.
+Of course, no documentation is perfect and there will be outdated information here at some point in time.
 If you find any mistakes, please open an issue.
 
+## Authors DataWiz 2
+
+### Code
+- Michael Cremer
+- Florian Grässle
+
+### Domain knowledge
+- Katarina Blask
+- Michael Bosnjak
+- Erich Weichselgartner
+
+## Authors DataWiz 1
+
+### Code
+- Ronny Bölter
+
+### Domain knowledge
+- Ina Dehnhardt
+- Martin Kerwer
+- Erich Weichselgartner
