@@ -1,7 +1,7 @@
 # Known Metadata
 
 A simple list of all known Metadata which will be included in DataWiz.
-The current mockup is available [online](datawiz.netlify.app).
+The current mockup is available [online](https://datawiz.netlify.app).
 
 ## Objective & Hypotheses
 
