@@ -46,3 +46,27 @@ It would be suffice to create a new database everytime and Symfony provides tool
 With this assumption set, we can safely ignore all `dev` migrations.
 The database for development is completely ephemeral and can be reproduced with ideally one command.
 
+Now our production setup.
+We encouter the complete opposite.
+Every migration counts and they must be in version control.
+But we need way less migrations in `prod`, than we would have needed in `dev`.
+Symfony allows us to diff the database with the current entity mapping information.
+This means, if a developer needs 10 migrations in `dev` to end up with a working feature,
+we need to generate just one production migration to apply the schema changes.
+Additionally we also only need to make sure no data is deleted one time.
+Our repository will grow slower, changes are more meaningful and nothing is done twice.
+Just to highlight the value of this option, such a process could not be done with Symfony's defaults.
+
+Using a migration directoy for every environments grants us flexibility, saves time and 
+allows us to just add meaningful changes in our repository.
+Only how to configure such a process for Symfony can be a challenge.
+
+
+## The holy grail of database changes
+
+The arguments made for both options don't hide any intention.
+We handle migrations in the second way explicitly to prevent the problems of Symfony's defaults.
+Yet, this should be without doubt.
+If you can find a simpler solution to the problem, feel free to contribute and change the codebase.
+What you found here, is the best we came up with.
+
