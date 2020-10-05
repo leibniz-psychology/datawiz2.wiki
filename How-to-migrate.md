@@ -1,4 +1,4 @@
-## What is a migrations in Symfony?
+## What is a migration in Symfony?
 
 Simply put, a database change required to align your entities with your schema.
 Migrations are a important piece in our toolbelt to synchronize database and application.
