@@ -6,7 +6,7 @@ It is a more explizit way of retaining the thinking behind everything this repos
 Of course, no documentation is perfect and there will be outdated information here at some point in time.
 If you find any mistakes, please open an issue.
 
-## Authors DataWiz 2
+## Authors [DataWiz](https://datawiz.netlify.app) 2
 
 ### Code
 - Michael Cremer
