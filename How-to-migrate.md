@@ -1,1 +1,48 @@
-# What is a migrations in Symfony?
+## What is a migrations in Symfony?
+
+Simply put, a database change required to align your entities with your schema.
+Migrations are a important piece in our toolbelt to synchronize database and application.
+Symfony can generate basic migrations automatically and this saves huge amounts of time.
+If you are not familiar with what a migration looks like, please learn more about it before you continue reading.
+
+## Why do we need a wiki page for that?
+Unfortunately automatically generated migrations will not prevent data loss.
+So when you change an entity in your model and move the attribute to another entity,
+Symfony will generate a `alter table 1 drop column_a` and then `alter table 2 add column_a` for those two entities.
+This behaviour is fine for development and for testing. 
+In those two environments our data should be ephemeral and we prevent errors that way.
+In production whoever our data should never be deleted.
+
+## Tradeoffs we encounter
+
+This leads to two possible decisions.
+We accept the Symfony defaults and have just one (arbitrary) migration directory with all migrations or
+we create a explizit migration directories for all environments mentioned above.
+What we gain in each case is essential to understand the current design of we handle migrations.
+
+#### Symfony defaults
+
+If we have just one migration directory, our solution is simple and easy to understand.
+This is evident in every symfonycast tutorial provided by the developer curriculum.
+Yet, rarely does any of those tutorials show examples of an complete application lifecycle.
+As soon as the application enters production no simple migration is possible.
+But no developer will solve issues and adds new features without changing the database.
+This leaves two options for the developer.
+
+1. Make any migration prevent dataloss and garantee compliance towards production at all time. This will cost more time.
+2. Change the commited migrations before every release and rewrite history frequently. This implies no CI process ever.
+
+Both options will decrease the productivity and none of them adds value to the codebase.
+Using the Symfony defaults means for the developer an easy development and a time consuming production time.
+
+#### Migration directory for every environment
+
+This solution is more involved and requires some explanation of the whole process.
+We assump for the sake of this paragraph, that we only have two enviroments - `dev` and `prod`.
+While in `dev` data is not important.
+We can delete and rewrite to our liking and it should have no consequences.
+If we take this experimentation mindset a step further, we don't even need the same database for `dev`.
+It would be suffice to create a new database everytime and Symfony provides tools to fill this new database with samples.
+With this assumption set, we can safely ignore all `dev` migrations.
+The database for development is completely ephemeral and can be reproduced with ideally one command.
+
