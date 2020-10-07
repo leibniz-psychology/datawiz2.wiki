@@ -78,5 +78,5 @@ A new developer would have to look into every file to grasp it's purpose.
 But that is not enough, to really understand everything, you must also comprehend how the files interact and depend on one another.
 
 If we have now multiple projects in our organisation, they all look the same in `src`, but they feature completely different logic.
-Again, to create a better understanding of any feature provided by that project, we need to examine the files needed.
+Again, to create a better understanding of any feature provided by that project, we need to examine the files involved.
 Without preparation, no one other than the author can tell apart which file has which dependencies and which features it will supply.
