@@ -64,3 +64,19 @@ Should i require files in a certain order or should it be configurable where the
 
 Actually, Symfony is doing both of those options and hides number two for most users.
 To enable easy tutorials, really quick starts and out of the box working applications they adopted this default structure.
+
+## Why then changing the project structure?
+
+Changing the project structure relies on one big assumption:
+_understanding the codebase later is the most important task to write code at all_.
+Like Martin Fowler said: "Any fool can write code that a computer can understand. 
+Good programmers write code that humans can understand."
+This assumption is valid for almost all organisations, because we never know who will read our code later.
+Using the default structure, we end up having vastly different applications looking like the same folderwise.
+There is no indication of boundaries from just viewing the files. 
+A new developer would have to look into every file to grasp it's purpose.
+But that is not enough, to really understand everything, you must also comprehend how the files interact and depend on one another.
+
+If we have now multiple projects in our organisation, they all look the same in `src`, but they feature completely different logic.
+Again, to create a better understanding of any feature provided by that project, we need to examine the files needed.
+Without preparation, no one other than the author can tell apart which file has which dependencies and which features it will supply.
