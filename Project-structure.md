@@ -72,3 +72,9 @@ A new developer would have to search for every file, thats part of a feature, to
 If we have now multiple projects in our organisation, they all look the same in `src`, but they feature completely different logic.
 Again, to create a better understanding of any feature provided by that project, we need to examine the files involved.
 Without preparation, no one other than the author can tell apart which file has which dependencies and which features it will supply.
+
+## What should we change?
+
+Most useful is a project structure, if we can use it to navigate the codebase and maybe even judge a part of the code-quality.
+Therefore it would be best to require a structure, which encourages good design and makes bad design harder to do.
+A custom structure should also solve other problems we encouter, while developing with Symfony like the [migrations](https://github.com/leibniz-psychology/datawiz2/wiki/How-to-migrate) problem.
