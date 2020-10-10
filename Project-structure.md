@@ -26,7 +26,7 @@ The default looks like this:
 │  ├─ DataFixtures/
 │  ├─ Entity/
 │  ├─ Repository/
-│  ├─ Security/
+│  └─ Security/
 ├─ templates/
 ├─ tests/
 ├─ translations/
@@ -50,7 +50,7 @@ So Symfony comes with everything to run an web application, but this application
 We provide only what leads to content and what we need to implement custom logic connected to this content.
 If the framework relies on calling our files, somehow must be detected which files provide which information.
 Now as framework inventor, we face a tradeoff.
-Should i require files in a certain order or should it be configurable where the files are?
+Should we require files in a certain order or should it be configurable where the files are?
 
 1. When the directories are fixed, we gain easy documentation and we can **setup everything with scaffolding**.
 2. When the directories are configurable we gain flexibility and a developer can mold the tools to his/her **understanding**
@@ -78,3 +78,43 @@ Without preparation, no one other than the author can tell apart which file has 
 Most useful is a project structure, if we can use it to navigate the codebase and maybe even judge a part of the code-quality.
 Therefore it would be best to require a structure, which encourages good design and makes bad design harder to do.
 A custom structure should also solve other problems we encouter, while developing with Symfony like the [migrations](https://github.com/leibniz-psychology/datawiz2/wiki/How-to-migrate) problem.
+Those principles lead to the following proposal of changes:
+
+- Clear the name inconsistency of `src`. We will change it to `source` for clarity
+- Put stuff that changes together in the same directory
+  - Keep `webpack encore assets`, `templates` and `controller` together as `view`.
+  - Keep `entities`, their `repositories`, `migrations` and `fixtures` together as the `domain` of the application
+  - Move all specific configuration files in their respective directory. So no `webpack.config.json` in our project root
+- Solve the [migration](https://github.com/leibniz-psychology/datawiz2/wiki/How-to-migrate) problem by defining different directories per `environment`
+- Setup a new directory for every feature of the application and group features, if they are strongly related.
+
+This proposal applied would look like this:
+```
+├─ bin/
+├─ config/
+├─ public/
+├─ source/
+│  ├─ Kernel.php
+│  ├─ Domain/
+│  │   ├─ Model/
+│  │   ├─ Access/
+│  │   └─ State/
+│  │       ├─ Fixtures/
+│  │       └─ Migrations/
+│  │           ├─ Development/
+│  │           ├─ Test/
+│  │           └─ Production/
+│  ├─ View/
+│  │   ├─ Controller/
+│  │   ├─ Templates/
+│  │   └─ Assets/
+│  ├─ Feature1/
+│  ├─ Feature2/
+│  └─ Security/
+│      ├─ Authentication
+│      └─ Authorization
+├─ tests/
+├─ translations/
+├─ var/
+└─ vendor/
+```
