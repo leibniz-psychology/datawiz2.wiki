@@ -134,22 +134,131 @@ Yet, it is inconsistent to the rest of the directories and easy to change.
 Everywhere we reference `src`, we need to reference `source` instead.
 This step could be scripted, but we learn more by showing everything.
 
-#### composer.json
+#### `composer.json`
 
-From
+Composer needs to now, where our codebase lives to enable autoloading with the Symfony specific App\ prefix.
+This is the first and last time we touch the `composer.json` file. 
+PhpStorm uses this information to predict the desired namespace for new files, so this will also work.
+
 ```json
+// From
     "autoload": {
         "psr-4": {
             "App\\": "src/"
         }
     },
-```
-
-To
-```json
+// To
     "autoload": {
         "psr-4": {
             "App\\": "source/"
         }
     },
 ```
+
+#### `config/services.yaml`
+
+This is the core of Symfony. 
+Those lines control where dependencies are injected and you could even configure how.
+The example stripped the comments and changes just the `source` part.
+
+```yaml
+# From
+    App\:
+        resource: '../src/*'
+        exclude: '../src/{DependencyInjection,Entity,Migrations,Tests,Kernel.php}'
+
+    App\Controller\:
+        resource: '../src/Controller'
+        tags: ['controller.service_arguments']
+
+# To
+    App\:
+        resource: '../source/*'
+        exclude: '../source/{DependencyInjection,Entity,Migrations,Tests,Kernel.php}'
+
+    App\Controller\:
+        resource: '../source/Controller'
+        tags: ['controller.service_arguments']
+```
+
+#### `config/routes/annotations.yaml`
+
+If you start the application now, no annotations will work.
+Per default not all files are scanned for annotations, so let's tell Symfony about `source` again.
+Please note the same filename exist in `config/packages/` and has a different purpose.
+This `config/packages/annotations.yaml` is irrelevant for the project structure.
+
+```yaml
+# From
+controllers:
+    resource: ../../src/Controller/
+    type: annotation
+
+kernel:
+    resource: ../../src/Kernel.php
+    type: annotation
+
+# To
+controllers:
+    resource: ../../source/Controller/
+    type: annotation
+
+kernel:
+    resource: ../../source/Kernel.php
+    type: annotation
+```
+
+#### `config/packages/doctrine.yaml`
+
+This file will only exist if you have the `doctrine-bundle` installed.
+It defines where doctrine will load entities from.
+While we are at it, we can rename this file into `config/packages/orm.yaml`.
+This has no effect on how the file is evaluated, 
+but improves the overview in the config folder a little bit.
+Most of all it makes auto-completion in your shell easier.
+
+```yaml
+# From
+    orm:
+        auto_generate_proxy_classes: true
+        naming_strategy: doctrine.orm.naming_strategy.underscore_number_aware
+        auto_mapping: true
+        mappings:
+            App:
+                is_bundle: false
+                type: annotation
+                dir: '%kernel.project_dir%/src/Entity'
+                prefix: 'App\Entity'
+                alias: App
+# To
+    orm:
+        auto_generate_proxy_classes: true
+        naming_strategy: doctrine.orm.naming_strategy.underscore_number_aware
+        auto_mapping: true
+        mappings:
+            App:
+                is_bundle: false
+                type: annotation
+                dir: '%kernel.project_dir%/source/Entity'
+                prefix: 'App\Entity'
+                alias: App
+```
+
+#### `config/packages/doctrine_migrations.yaml`
+
+This file contains where to put migrations and could be changed to conform with our renaming.
+But to solve the migration problem, we need to delete this file.
+No worry, migrations will be configured at the end.
+
+```yaml
+doctrine_migrations:
+    dir_name: '%kernel.project_dir%/src/Migrations' # here would be the change
+    namespace: DoctrineMigrations # This will be solved differently as well
+```
+
+At this point, the application should work with `source` as the root of the codebase.
+Next up is how we bring controller, templates and assets together.
+
+### Uniting `Controllers/`, `templates/` and `assets/` under `View/`
+
+...
