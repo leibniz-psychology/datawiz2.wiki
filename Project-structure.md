@@ -2,7 +2,7 @@
 
 Trigger warning, this topic could seem like a opinionated debate.
 Hopefully all points explained in this entry will leave you with an better understanding of a real problem.
-For all symfonycast tutorials you will find the default Symfony structure.
+For all Symfonycast tutorials you will find the default Symfony structure.
 This makes learning easier, because most projects use this default and
 it makes features like `Symfony Flex` possible.
 The documentation promotes it as a best practice and explicitly tells you
@@ -122,13 +122,13 @@ This proposal applied would look like this:
 ## How to transform a project?
 
 If you wanna use this concept for other projects, it will certainly help to have guidance.
-Everything you need to change will be explain down here, 
+Everything you need to change will be explained down here, 
 but you should also be able to transform DataWiz to the defaults,
 when you reverse the provided instructions.
 
 ### Changing `src` into `source`
 
-This requires a little more understanding than symfonycast provides.
+This requires a little more understanding than Symfonycast provides.
 The `src` abbreviation is common in programming and by no means false.
 Yet, it is inconsistent to the rest of the directories and easy to change.
 Everywhere we reference `src`, we need to reference `source` instead.
@@ -138,7 +138,7 @@ This step could be scripted, but we learn more by showing everything.
 
 Composer needs to now, where our codebase lives to enable autoloading with the Symfony specific App\ prefix.
 This is the first and last time we touch the `composer.json` file. 
-PhpStorm uses this information to predict the desired namespace for new files, so this will also work.
+PhpStorm uses this information to predict the desired namespace for new files, so tooling will also work.
 
 ```json
 // From
