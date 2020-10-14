@@ -118,3 +118,38 @@ This proposal applied would look like this:
 ├─ var/
 └─ vendor/
 ```
+
+## How to transform a project?
+
+If you wanna use this concept for other projects, it will certainly help to have guidance.
+Everything you need to change will be explain down here, 
+but you should also be able to transform DataWiz to the defaults,
+when you reverse the provided instructions.
+
+### Changing `src` into `source`
+
+This requires a little more understanding than symfonycast provides.
+The `src` abbreviation is common in programming and by no means false.
+Yet, it is inconsistent to the rest of the directories and easy to change.
+Everywhere we reference `src`, we need to reference `source` instead.
+This step could be scripted, but we learn more by showing everything.
+
+#### composer.json
+
+From
+```json
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    },
+```
+
+To
+```json
+    "autoload": {
+        "psr-4": {
+            "App\\": "source/"
+        }
+    },
+```
