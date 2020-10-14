@@ -2,9 +2,9 @@
 
 Trigger warning, this topic could seem like a opinionated debate.
 Hopefully all points explained in this entry will leave you with an better understanding of a real problem.
-For all Symfonycast tutorials you will find the default Symfony structure.
+For all symfonycast tutorials you will find the default Symfony structure.
 This makes learning easier, because most projects use this default and
-it makes features like `symfony flex` possible.
+it makes features like `Symfony Flex` possible.
 The documentation promotes it as a best practice and explicitly tells you
 _unless your project follows a development practice that imposes a certain directory structure, 
 follow the default Symfony directory structure_.
@@ -38,10 +38,10 @@ This advice is the complete opposite of the Symfonycast explanations.
 After every command, the instructor is proud to tell you, those files are still your files.
 You are free to change them and structure them as you like, without Symfony standing in your way.
 
-## What symfony defaults really are
+## What Symfony defaults really are
 
 They are the minimal, most generic solution to organise a project.
-This is needed for a framework as big as symfony. 
+This is needed for a framework as big as Symfony. 
 Let us think through the idea of a framework for a moment.
 A framework provides the functionality for more specific tasks than the language itself.
 In difference to a library, a framework will also provide a complete application flow and 
