@@ -59,7 +59,7 @@ Just to highlight the value of this option, such a process could not be done wit
 
 Using a migration directoy for every environments grants us flexibility, saves time and 
 allows us to just add meaningful changes in our repository.
-Only how to configure such a process for Symfony can be a challenge.
+Only [how to configure](https://github.com/leibniz-psychology/datawiz2/wiki/Project-structure) such a process for Symfony can be a challenge.
 
 
 ## The holy grail of database changes
