@@ -18,7 +18,7 @@ In production whoever our data should never be deleted.
 This leads to two possible decisions.
 We accept the Symfony defaults and have just one (arbitrary) migration directory with all migrations or
 we create a explizit migration directories for all environments mentioned above.
-What we gain in each case is essential to understand the current design of we handle migrations.
+What we gain in each case is essential to understand the current design of how we handle migrations.
 
 #### Symfony defaults
 
