@@ -261,4 +261,74 @@ Next up is how we bring controller, templates and assets together.
 
 ### Uniting `Controllers/`, `templates/` and `assets/` under `View/`
 
-...
+DataWiz has as any Symfony application two main concerns.
+It solves a problem within a certain domain and it presents this solution to a user.
+All the structure to do this work is following the Model-View-Controller pattern.
+So the default structure is pretty close to generic names to describe the components of this pattern.
+Again, there is nothing wrong with that, but it could be made easier.
+If we group related files under their tasks, we can identify two types of files.
+First is a set of domain related files. 
+Those will be explained later down.
+Second is the view of the user and everything we need to manage this view.
+This will be our topic for this section.
+What does a developer need to provide a view to something in DataWiz?
+He will need a controller, this controller will render a template and this template will be related to assets.
+So if a developer changes anything related to the view of DataWiz, he will work with those three type of files.
+The default structure makes traversing between those relationships harder than it needs to be.
+The `templates` directory and the `assets` directory are in the project root, while Controllers are in `source/Controllers` for us.
+Why do we have a `source` directory, but still have code outside of it?
+Those three parts will be one working unit of our application and could therefore be placed together for better understanding.
+So if a new developer looks at the codebase he find everything related to change the view of DataWiz in a folder called `View`.
+
+#### Moving `source/Controllers` to `source/View/Controllers`
+
+We saw every file of this change before.
+Because changing `src` into `source` was also like moving all controllers into a new directory.
+
+###### `config/services.yaml`
+```yaml
+# From
+    App\:
+        resource: '../source/*'
+        exclude: '../source/{DependencyInjection,Entity,Migrations,Tests,Kernel.php}'
+
+    App\Controller\:
+        resource: '../source/Controller'
+        tags: ['controller.service_arguments']
+
+# To
+    App\:
+        resource: '../source/*'
+        exclude: '../source/{DependencyInjection,Entity,Migrations,Tests,Kernel.php}'
+
+    App\View\Controller\:
+        resource: '../source/View/Controller'
+        tags: ['controller.service_arguments']
+```
+
+###### `config/routes/annotations.yaml`
+
+```yaml
+# From
+controllers:
+    resource: ../../source/Controller/
+    type: annotation
+
+kernel:
+    resource: ../../source/Kernel.php
+    type: annotation
+
+# To
+controllers:
+    resource: ../../source/View/Controller/
+    type: annotation
+
+kernel:
+    resource: ../../source/Kernel.php
+    type: annotation
+
+```
+
+#### Moving `templates` to `source/View/Templates`
+
+
