@@ -66,7 +66,7 @@ Only how to configure such a process for Symfony can be a challenge.
 
 The arguments made for both options don't hide any intention.
 We handle migrations in the second way explicitly to prevent the problems of Symfony's defaults.
-Yet, this should be without doubt.
+Yet, this shouldn't be without doubt.
 If you can find a simpler solution to the problem, feel free to contribute and change the codebase.
 What you found here, is the best we came up with.
 
