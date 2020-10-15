@@ -53,7 +53,7 @@ Now as framework inventor, we face a tradeoff.
 Should we require files in a certain order or should it be configurable where the files are?
 
 1. When the directories are fixed, we gain easy documentation and we can **setup everything with scaffolding**.
-2. When the directories are configurable we gain flexibility and a developer can mold the tools to his/her **understanding**
+2. When the directories are configurable, we gain flexibility and a developer can mold the tools to his/her **understanding**
 
 Actually, Symfony is doing both of those options and hides number two for most users.
 To enable easy tutorials and quick starts they adopted this default structure.
