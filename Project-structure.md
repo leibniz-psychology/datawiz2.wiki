@@ -1,3 +1,10 @@
+## TL;DR
+
+You will miss out some of the thinking behind the explained decision.
+Yet you should be able to changing the project structure with just reading the code snippets.
+Please be aware, that `To` marks the Symfony default and `From` shows the changes.
+If you wanna reverse to the Symfony defaults, because you disagree with everything explained here, you just read from button to top.
+
 ## What do you mean?
 
 Trigger warning, this topic could seem like a opinionated debate.
