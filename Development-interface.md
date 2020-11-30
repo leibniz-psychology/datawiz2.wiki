@@ -17,6 +17,13 @@ Most targets in the interface section can't solve a problem without help. Everyt
 #### Help
 If you just type `make` without anything else additionally, you get the default target of a makefile. For DataWiz this is set to `help` and will print out all targets which are relevant for the work of a new developer or an operator. A closer look within the `makefile` reveals some pretty magical `awk` usage. No worries, you never have to change that and the author of the `makefile` didn't invented it  or changed it either. This one-liner enable a coloured output and was part of the Symfony live slides mention at the beginning.
 
+### Debug
+This will print out configuration information for you. Mainly used to prevent unwanted deletes.
+
+### Log
+This will simply cat the logfile in your `var/` directory. This information is much more verbose then the developer interface and can also help you debugging a problem.
+
+
 ### General
 
 #### Install
@@ -27,6 +34,9 @@ A typical Symfony application has many tasks before a change is actually visible
 
 #### Tests
 The simplest target yet. It just runs `phpunit` for you and it has the position of the config file, so your first level in the project is tidy and your test command is short. This target will most likely be split in the future to accomplish a more granular call of test cases.
+
+#### Codestyle
+This target will run php-cs-fixer, prettier and stylelint to correct any style fauxpax you maybe make. Prettier has no config, stylelint config is part of the `package.json` and the php-cs-fixer config is currently in the project root.
 
 #### Clean
 You maybe encounter an error that should not happen, you maybe change the `make install` command and wanna see if you broke something. For this case you need to remove everything done by the previous commands and go back to the files which should be into source control. With this target you accomplish exactly that.
@@ -44,11 +54,8 @@ This is essentially the same as the asset and migration target and needs no more
 
 ### Deployment
 
-#### Inventories
-We decided to not commit any ip-addresses into version control, yet you need an inventory to run ansible. An inventory is just a list of machines to which you wanna apply your playbook to. For DataWiz we need multiple inventories. They are created for specific use cases such as a deployment to the zpid intern test server or to deploy to production. This target allows you to create your inventories out of values from your `makevars` file. This way no address is shared over Github and you can easily update those inventories with one configuration file only.
-
 #### Deploy
-This simply runs the playbook in `infrastructure/` and uses your predefined inventory to choose the machine. It also creates the inventories, if there are not found. 
+This simply runs the playbook in `infrastructure/` and uses your predefined inventory to choose the machine. Per default your inventory should be named after your choosen environment and your playbook
 
 ## Caveats modifying the `makefile`
 
