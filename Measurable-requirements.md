@@ -1,3 +1,5 @@
+Requirement elicitation is hard and without a requirement engineer in our team, we will most likely make mistakes on the way. This is the first draft to collect all known requirements.
+
 # Functional requirements
 
 - [ ] DataWiz must be able to read data encoded from R and SPSS (covering datatypes and missing values).
