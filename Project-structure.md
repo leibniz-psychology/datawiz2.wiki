@@ -275,7 +275,7 @@ So the default structure is pretty close to generic names to describe the compon
 Again, there is nothing wrong with that, but it could be made easier.
 If we group related files under their tasks, we can identify two types of files.
 First is a set of domain related files. 
-Those will be explained later down.
+Those will be explained below later.
 Second is the view of the user and everything we need to manage this view.
 This will be our topic for this section.
 What does a developer need to provide a view to something in DataWiz?
