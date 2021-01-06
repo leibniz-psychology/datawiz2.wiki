@@ -46,3 +46,28 @@ Please use NodeJS 14 like stated in the Readme.
 
 Please open an issue or submit a pull request, if you are able to solve the issue.
 Thank you for keeping our project secure.
+
+### Why did you messed up all Symfony defaults?
+
+Please read the complete explaination in our [wiki](https://github.com/leibniz-psychology/datawiz2/wiki/Project-structure).
+
+### Do i need `ansible` to contribute?
+
+No, you only need `ansible`if you wanna run our deployment process.
+
+### I use Microsoft Windows and don't like `make`! Can you change your project to support contributors on Windows?
+
+We appreciate every contribution to DataWiz and we wanna provide as much convinience for contributors as possible. 
+Unfortunately we can't implement an operating system agnostic solution. 
+`Make` is available for Windows and you can always run all tasks manually.
+
+### I don't understand your mess of code. Can i change everything?
+
+Everything we commit is work of humans, so of course there are missunderstandings and non-clear sections in our codebase. 
+Before you change sections that seem like bad code, please consider what problem we try to solve and have a look at the [wiki](https://github.com/leibniz-psychology/datawiz2/wiki/Measurable-requirements) for additional documentation.
+
+### I am a tech-savy psychologist. How can i help?
+
+Thank you for the consideration. 
+We are happy to integrate your expertise and hear you out. 
+Please contact us via info@leibniz-psychology.org.
