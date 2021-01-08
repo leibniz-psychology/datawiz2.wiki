@@ -71,3 +71,7 @@ Before you change sections that seem like bad code, please consider what problem
 Thank you for the consideration. 
 We are happy to integrate your expertise and hear you out. 
 Please contact us via info@leibniz-psychology.org.
+
+### Your proprietary filetype 'makerecipe' is stupid. Can't we just use filetype X for that?
+
+Yes, the idea of `.makerecipe` is not a standard and yes it could be changed in the future. The origin of this idea is the editor support for creating makefiles. Only a file called [Mm]akefile will obtain the make syntax highlight by default in most editors. Vim however allows you to write your own automatic rules to act on certain events. This way we can have make syntax autotically in vim for all `makerecipe` files if you add `au BufNewFile,BufRead *.makerecipe setfiletype make` to your `.vimrc` or `init.vim`. In other words, its an convinience feature we would like to keep around.
