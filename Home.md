@@ -36,13 +36,13 @@ There is more than one reason for your current working directory state to stop w
 Please note, that after some commits your temporary data in `var/` becomes incompatible.
 So even with automated workflows, you might need to run `make clear` and `make install` again.
 
-### Why does `npm` freezes when using `make install`?
+### Why does 'npm' freezes when using 'make install'?
 
 This is unfortenately an unsolved problem with NodeJS 15.
 If you use `npm` in version 7.0.1 you end up with a freezed installation.
 Please use NodeJS 14 like stated in the Readme.
 
-### I got an audit alert from `npm audit`, what should i do?
+### I got an audit alert from 'npm audit', what should i do?
 
 Please open an issue or submit a pull request, if you are able to solve the issue.
 Thank you for keeping our project secure.
@@ -51,11 +51,11 @@ Thank you for keeping our project secure.
 
 Please read the complete explaination in our [wiki](https://github.com/leibniz-psychology/datawiz2/wiki/Project-structure).
 
-### Do i need `ansible` to contribute?
+### Do i need 'ansible' to contribute?
 
-No, you only need `ansible`if you wanna run our deployment process.
+No, you only need `ansible` if you wanna run our deployment process.
 
-### I use Microsoft Windows and don't like `make`! Can you change your project to support contributors on Windows?
+### I use Microsoft Windows and don't like 'make'! Can you change your project to support contributors on Windows?
 
 We appreciate every contribution to DataWiz and we wanna provide as much convinience for contributors as possible. 
 Unfortunately we can't implement an operating system agnostic solution. 
