@@ -1,7 +1,7 @@
 # Tech Stack
 * [PHP](https://whydoesitsuck.com/why-does-php-suck/) (Language)
 * [NodeJS](https://nodejs.org/en/docs/) (JS Runtime)
-* [PostCSS] (https://postcss.org/)
+* [PostCSS](https://postcss.org/)
 * [MySQL](https://dev.mysql.com/doc/refman/8.0/en/) (Database)
 * [Minio](https://docs.min.io/) (Object Storage)
 * [Keycloak](https://www.keycloak.org/documentation.html) (Single Sign On)
