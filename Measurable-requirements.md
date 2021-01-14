@@ -6,9 +6,11 @@
 
 **could** - this requirement is not needed and optional
 
+# Requirements
+
 Requirement elicitation is hard and without a requirement engineer in our team, we will most likely make mistakes on the way. This is the first draft to collect all known requirements.
 
-# Functional requirements
+## Functional
 
 - [x] DataWiz must work with the current (4.4) Symfony Long-Term-Support.
 - [x] DataWiz should be able to be developed localy without any setup (database, sso, s3, etc.).
@@ -24,7 +26,7 @@ Requirement elicitation is hard and without a requirement engineer in our team, 
 - [ ] DataWiz must be reachable over HTTPS.
 - [ ] DataWiz must always fail gracefully, if any third party service is non-reachable.
 
-# Non-functional requirements
+## Non-functional
 
 - [x] DataWiz should provide reuseable 'modules' for other products within our organisation.
 - [x] DataWiz should require minimal input for any desired 'code administration' part.
@@ -34,7 +36,7 @@ Requirement elicitation is hard and without a requirement engineer in our team, 
 - [ ] DataWiz should recover from any outage without human intervention.
 
 
-## Thesaurus
+#### Thesaurus
 
 **module** - for this use-case a module is any piece of code that can run by itself within the right context. This could be a Symfony Bundle, but most likely it will be a good decoupled folder of services, interfaces etc. within DataWiz. This also includes the tooling developed for DataWiz (Makefile).
 
