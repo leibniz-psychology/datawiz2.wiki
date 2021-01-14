@@ -3,7 +3,7 @@
 Simply put, a database change required to align your entities with your schema.
 Migrations are a important piece in our toolbelt to synchronize database and application.
 Symfony can generate basic migrations automatically and this saves huge amounts of time.
-If you are not familiar with what a migration looks like, please learn more about it before you continue reading.
+If you are not familiar with what a migration looks like, please [learn more](https://symfony.com/doc/current/bundles/DoctrineMigrationsBundle/index.html) about it before you continue reading.
 
 ## Why do we need a wiki page for that?
 Unfortunately automatically generated migrations will not prevent data loss.
