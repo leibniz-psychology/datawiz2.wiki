@@ -59,7 +59,7 @@ No, you only need `ansible` if you wanna run our deployment process.
 
 We appreciate every contribution to DataWiz and we wanna provide as much convinience for contributors as possible. 
 Unfortunately we can't implement an operating system agnostic solution. 
-`Make` is available for Windows and you can always run all tasks manually.
+`Make` is available [for Windows](http://gnuwin32.sourceforge.net/packages/make.htm) and you can always run all tasks manually.
 
 ### I don't understand your mess of code. Can i change everything?
 
