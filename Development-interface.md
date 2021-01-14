@@ -62,7 +62,7 @@ TODO
 #### Deploy
 This simply runs the playbook in `infrastructure/` and uses your predefined inventory to choose the machine. Per default your inventory should be named after your choosen environment and your playbook
 
-## Caveats modifying the `makefile`
+## Caveats modifying the 'makefile'
 
 ### Pipes
 If you wanna pipe `stout` and `sterr` away to maintain a clearer output of your targets, you will most likely use `&>`. This however can lead to problems, if the shell `make` runs your commands in an shell which uses strict POSIX syntax. Your `bash` compliant pipe will result in background tasks (caused by the `&`) and it will be a mess.  To prevent such issues, please use `command > /dev/null 2>&1`.
@@ -74,3 +74,13 @@ npm install &> /dev/null # messy output, out of executionorder
 # Do that:
 npm install > /dev/null 2>&1 # execute npm install without any output
 ```
+
+### 'Makerecipe' sequence
+
+If you start to integrate your own makerecipes, please notice that there is no native support for the whole idea within make.
+A 'makerecipe' is basically just another makefile which gets included into your running one.
+This means `make` stops parsing the given makefile and  jumps to the included one.
+Because of this, it is crucial for all includes to run after their depended variable definition or target definitions.
+You should always create a 'makerecipe' as self-contained box of rules.
+Only the 'main' makefile should call target out of a recipe.
+Go against this advise at your own peril.
