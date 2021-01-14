@@ -30,3 +30,14 @@ The current mockup is available [online](https://datawiz.netlify.app).
 - Smample size
 - Power
 
+## Additional Metadata from Dublin Core
+
+- creator(s)
+- contributor(s)
+- contact (optional)
+- title (title of the study which the data belong to?)
+- date
+- description (equals abstract)
+- format 
+- identifier (part of Repositorium work)
+- rights (part of Repositorium work)
