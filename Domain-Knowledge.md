@@ -27,7 +27,7 @@ The current mockup is available [online](https://datawiz.netlify.app).
 - Population
 - Sampling method
 - Assignment
-- Smample size
+- Sample size
 - Power
 
 ## Additional Metadata from Dublin Core
