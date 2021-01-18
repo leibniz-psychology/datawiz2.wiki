@@ -60,6 +60,9 @@ A static analyzer can help finding semantic errors before you run the code. That
 #### Hooks
 Githooks are genius and awful at the same time. For some reason, they are not commited into vcs by default and personally i don't wanna try out how git reacts to parts of the `.git` directory in vcs. Thats why this tasks was created. Every hook in `.tools/hooks` will be symlinked to `.git/hooks`. This allows all tooling to be in a central place. Further we could create a whole hooks library as long as they are self contained within the project. The hooks should run quality assurance tasks like a formatter and a static analyzer.
 
+#### TBA: default_path
+Sometimes you wish your commands could all be precise one word commands and then reality hits you like a rock. This target could unfortenately not be named much better and will symlink all tool configuration back to their default location. This is a proposed workaround for any contributor that uses tools that rely on the default path of lets say `webpack.config.json`. 
+
 ### Deployment
 
 #### Deploy
