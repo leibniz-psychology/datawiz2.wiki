@@ -15,7 +15,7 @@ Most targets in the interface section can't solve a problem without help. Everyt
 ## The Development interface
 
 #### Help
-If you just type `make` without anything else additionally, you get the default target of a makefile. For DataWiz this is set to `help` and will print out all targets which are relevant for the work of a new developer or an operator. A closer look within the `makefile` reveals some pretty magical `awk` usage. No worries, you never have to change that and the author of the `makefile` didn't invented it. This one-liner enable a coloured output and was part of the Symfony live slides mention at the beginning.
+If you just type `make` without anything else additionally, you get the default target of a makefile. For DataWiz this is set to `help` and will print out all targets which are relevant for the work of a new developer or an operator. A closer look within the `makefile` reveals some pretty magical `awk` usage. No worries, you never have to change that and the author of the `makefile` didn't invented it. This one-liner enable a coloured output and was part of the Symfony live slides mention at the beginning. It was slightly modified to allow parsing of all included makefile (MAKELIST contains all files included).
 
 ### Debug
 Print parts of the current config
@@ -24,10 +24,13 @@ Print parts of the current config
 ### General
 
 #### Install
-After the project is cloned from Github, every developer needs to install all dependencies listed in the `package.json` and the `composer.json`. But DataWiz requires even more setup to really get started. You also need a sqlite database as mockup for the real database and maybe some folders that will get content with your development. This is a necessary action, because we would blow up our repository with migrations of every developer and every idea they had, if we commit them to Github. This target is maybe doing even more work for you, like inserting a schema and applying fixtures. No matter what it does, everything you need to get a runnable DataWiz for your local development machine will be included. This way you are ready to hack after one command.
+After the project is cloned from Github, every developer needs to install all dependencies listed in the `package.json` and the `composer.json`. But DataWiz requires even more setup to really get started. You also need a sqlite database as mockup for the real database and maybe some folders that will get content with your development. This is a necessary action, because we would blow up our repository with migrations of every developer and every idea they had, if we commit them to Github. This target is maybe doing even more work for you, like inserting a schema and applying fixtures. No matter what it does, everything you need to get a runnable DataWiz for your local development machine will be included. This way you are ready to code after one command.
 
 #### Run
-A typical Symfony application has many tasks before a change is actually visible. If you change a Entity, you will need a migration. If you wanna have fixtures (and we absolutely want them) you need to reapply your fixtures and maybe even change them. All this should run in order and before you start your development server. With this target you need only one command to run everything, even the steps i didn't mentioned here. You don't even need to worry about performance, under the hood everything that was applied is marked and `make` is smart enough to run a command only if changes occurred.
+A typical Symfony application has many tasks before a change is actually visible. If you change a Entity, you will need a migration. If you wanna have fixtures (and we absolutely want them) you need to reapply your fixtures and maybe even change the schema. All this should run in order and before you start your development server. With this target you need only one command to run everything, even the steps i didn't mentioned here. You don't even need to worry about performance, under the hood everything that was applied is marked and `make` is smart enough to run a command only if changes occurred.
+
+#### TBA: watch
+UX design profits greatly from fast feedback loops. Rerunning commands however are not very compatible with `make`. Thats why the run target was introduced instead of a watch command. After some research, we discovered the `symfony cli` is able to manage way more than a simple SSL encrypted server. You can register other commands/daemons and everythin will run in the background. This means a `make watch` is possible and a implementation will follow
 
 #### Clean
 You maybe encounter an error that should not happen, you maybe change the `make install` command and wanna see if you broke something. For this case you need to remove everything done by the previous commands and go back to the files which should be into source control. With this target you accomplish exactly that.
@@ -49,13 +52,13 @@ This is essentially the same as the asset and migration target and needs no more
 The simplest target yet. It just runs `phpunit` for you and it has the position of the config file, so your first level in the project is tidy and your test command is short. This target will most likely be split in the future to accomplish a more granular call of test cases.
 
 #### Codestyle
-This target will run php-cs-fixer, prettier and stylelint to correct any style fauxpax you maybe make. Prettier has no config, stylelint config is part of the `package.json` and the php-cs-fixer config is currently in the project root.
+This target will run php-cs-fixer, prettier and stylelint to correct any style fauxpax you maybe make. Prettier has no config, stylelint config is part of the `package.json` and the php-cs-fixer config is currently in `.tools/config`.
 
 #### Analysis
-TODO
+A static analyzer can help finding semantic errors before you run the code. Thats why we included `psalm` from vimeo as static analyzer. The analyzer is fast enough for the current codebase and should run as part of our githooks.
 
 #### Hooks
-TODO
+Githooks are genius and awful at the same time. For some reason, they are not commited into vcs by default and personally i don't wanna try out how git reacts to parts of the `.git` directory in vcs. Thats why this tasks was created. Every hook in `.tools/hooks` will be symlinked to `.git/hooks`. This allows all tooling to be in a central place. Further we could create a whole hooks library as long as they are self contained within the project. The hooks should run quality assurance tasks like a formatter and a static analyzer.
 
 ### Deployment
 
