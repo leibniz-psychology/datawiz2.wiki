@@ -21,8 +21,9 @@
   symfony server:ca:install
   ```
 
-## Ubuntu
+## Ubuntu 20.04
 
+- Make sure to **install a recent version of Node.js** (as of this writing: Node.js v14 will do). See e.g. https://github.com/nodesource/distributions or use [Node Version Manager](https://nvm.sh) if you need more flexibility.
 - Install dependencies with apt
 
   ```sh
