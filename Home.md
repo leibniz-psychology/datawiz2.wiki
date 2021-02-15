@@ -74,6 +74,6 @@ Please contact us via info@leibniz-psychology.org.
 
 ### My changes end up with an doctrine error?
 
-Please take closer look to your annotations.
+Please take a closer look to your annotations.
 Unlike normal php code, most IDE's have problems linting your annotations.
 Without this little cue, a double @ before your `@ORM\Id` can cost you a day of work.
