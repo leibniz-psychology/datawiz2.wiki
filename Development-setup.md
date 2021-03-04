@@ -8,8 +8,6 @@
 
   For detailed installation instructions see <https://symfony.com/download>.
 
-  - Quick install:
-
   ```sh
   wget https://get.symfony.com/cli/installer -O - | bash # This should still work, because bash is still preinstalled
   # Make your shell find the symfony binary, e.g.
@@ -43,7 +41,6 @@
 
   For detailed installation instructions see <https://symfony.com/download>.
 
-  - Quick install:
 
   ```sh
   wget https://get.symfony.com/cli/installer -O - | bash
