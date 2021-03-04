@@ -27,7 +27,7 @@
 - Install dependencies with apt
 
   ```sh
-  sudo apt install make php php-fpm php-xml php-xdebug php-apcu php-sqlite3 php-curl php-gd composer nodejs npm libnss3-tools git
+  sudo apt install make php php-fpm php-xml php-xdebug php-apcu php-sqlite3 php-curl php-gd composer nodejs libnss3-tools git
   ```
 
 - Install the Symfony Command Line Interface (CLI)
