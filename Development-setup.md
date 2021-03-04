@@ -30,6 +30,15 @@
   sudo apt install make php php-fpm php-xml php-xdebug php-apcu php-sqlite3 php-curl php-gd composer nodejs libnss3-tools git
   ```
 
+- Install composer v2. As of this writing Ubuntu ships with composer v1, however using composer v2 is highly recommended for its much better performance and memory usage.
+
+  Either follow the [official installation instructions]() or trust the following copy&paste instructions
+
+  ```sh
+  curl -sS https://getcomposer.org/installer -o composer-setup.php
+  php composer-setup.php --install-dir=$HOME/.local/bin --filename=composer
+  ```
+
 - Install the Symfony Command Line Interface (CLI)
 
   For detailed installation instructions see <https://symfony.com/download>.
