@@ -38,9 +38,8 @@ So even with automated workflows, you might need to run `make clear` and `make i
 
 ### Why does 'npm' freezes when using 'make install'?
 
-This is unfortenately an unsolved problem with NodeJS 15.
 If you use `npm` in version 7.0.1 you end up with a freezed installation.
-Please use NodeJS 14 like stated in the Readme.
+This problem is solved in recent npm versions.
 
 ### I got an audit alert from 'npm audit', what should i do?
 
