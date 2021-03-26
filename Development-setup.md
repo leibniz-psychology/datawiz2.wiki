@@ -9,7 +9,8 @@
   For detailed installation instructions see <https://symfony.com/download>.
 
   ```sh
-  wget https://get.symfony.com/cli/installer -O - | bash # This should still work, because bash is still preinstalled
+  # This should still work, because bash is still preinstalled
+  wget https://get.symfony.com/cli/installer -O - | bash 
   # Make your shell find the symfony binary, e.g.
   mkdir -p ~/.local/bin && ln -sf ~/.symfony/bin/symfony ~/.local/bin/
   ```
