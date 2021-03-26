@@ -1,6 +1,6 @@
 ## Disclaimer
 
-This entry was written with different development process in mind.
+This entry was written with a different development process in mind.
 Currently you see a faster, easier workflow that omits migrations in development.
 Additionally, there is no way to migrate in the test environment and 
 therefore no migrations needed for this environment.
