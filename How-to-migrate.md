@@ -1,3 +1,11 @@
+## Disclaimer
+
+This entry was written with different development process in mind.
+Currently you see a faster, easier workflow that omits migrations in development.
+Additionally, there is no way to migrate in the test environment and 
+therefore no migrations needed for this environment.
+So if you don't plan to migrate within the development process, this advice is outdated by now.
+
 ## What is a migration in Symfony?
 
 Simply put, a database change required to align your entities with your schema.
