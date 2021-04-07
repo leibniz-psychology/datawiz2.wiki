@@ -76,3 +76,17 @@ Please contact us via info@leibniz-psychology.org.
 Please take a closer look to your annotations.
 Unlike normal php code, most IDE's have problems linting your annotations.
 Without this little cue, a double @ before your `@ORM\Id` can cost you a day of work.
+
+### Did you ever head about SOLID or functional programming? You code would be much better with it!
+
+Unfornately no. 
+Functional programming provides great benefits, but how you can do it in Php is no match for languages like elm or elixir.
+You end up mixing your programming styles into oblivion.
+There are many pattern in a typical DataWiz Controller that could run with less repeatitve code.
+Checking the form and doing something is perfect for closures.
+Until you try it! 
+You will end up with code that needs to draw the context in with use, 
+you have a problem managing your '$form' and
+you will have no real way of redirection.
+All those points were found mid-development and had their cost for us.
+Please consider our insights and don't try too much functional constructs in DataWiz.
