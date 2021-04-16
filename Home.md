@@ -7,7 +7,7 @@ Scroll down to find our most frequently asked questions.
 Of course, no documentation is perfect and there will be outdated information here at some point in time.
 If you find any mistakes, please open an issue.
 
-## Authors [DataWiz](https://datawiz.netlify.app) 2
+## Authors [DataWiz](https://datawiz2.dev.zpid.de) 2
 
 ### Code
 - Michael Cremer
