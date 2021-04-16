@@ -41,6 +41,12 @@ So even with automated workflows, you might need to run `make clear` and `make i
 If you use `npm` in version 7.0.1 you end up with a freezed installation.
 This problem is solved in recent npm versions.
 
+### Your 'pnpm' install fails on my machine. How do i fix it?
+
+The `makefile` expects your `pnpm`installation in `npm root -g`.
+If you install `pnpm`updates using `pnpm` itself, you will may break how the detection works.
+This issue is unfortunately not trivial and the recommend fix is using `pnpm` installed with `npm`.
+
 ### I got an audit alert from 'npm audit', what should i do?
 
 Please open an issue or submit a pull request, if you are able to solve the issue.
