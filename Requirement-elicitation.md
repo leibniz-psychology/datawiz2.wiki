@@ -24,8 +24,9 @@ Requirement elicitation is hard and without a requirement engineer in our team, 
 - [ ] DataWiz must provide Api endpoints for basic communication with different services (input and output).
 - [ ] DataWiz must be able to read data encoded from R and SPSS (covering datatypes and missing values).
 - [ ] DataWiz must provide a Single-Sign-on via Keycloak.
-- [ ] DataWiz must be reachable over HTTPS.
+- [x] DataWiz must be reachable over HTTPS.
 - [ ] DataWiz must always fail gracefully, if any third party service is non-reachable.
+- [ ] DataWiz must signal any significant states for the data of the user
 
 ## Non-functional
 
@@ -35,7 +36,8 @@ Requirement elicitation is hard and without a requirement engineer in our team, 
 - [ ] DataWiz could support high-availibility.
 - [ ] DataWiz should have loading times for every view under 750ms tested with the internal Symfony profiler.
 - [ ] DataWiz must be maintanable by our operations team with a communicated interface between dev and ops.
-- [ ] DataWiz should recover from any outage without human intervention.
+- [ ] DataWiz should recover from any outage without human intervention].
+- [ ] DataWiz should display the most important actions a user could take without any scolling.
 
 
 #### Thesaurus
@@ -43,3 +45,5 @@ Requirement elicitation is hard and without a requirement engineer in our team, 
 **module** - for this use-case a module is any piece of code that can run by itself within the right context. This could be a Symfony Bundle, but most likely it will be a good decoupled folder of services, interfaces etc. within DataWiz. This also includes the tooling developed for DataWiz (Makefile).
 
 **code administration** - for this use-case all tasks needed to run DataWiz (installing dependencies, generating and appling migrations, etc.) are considered code administration. This includes deployments.
+
+**significant states** - everything that leads to data loss or overrides.
