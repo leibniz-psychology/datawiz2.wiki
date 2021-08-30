@@ -4,63 +4,40 @@ Projects get complex pretty fast and with more complexity, grows the number of c
 ## Makefile structure
 
 ### Variable section
-At the top of the file you find all variables defaults. If you create a file called `makevars` you can set your own values for those.
+At the top of the file you find all variables defaults. You can call make with your own values for every variable defined with `?=` like you would with every shell command.
 
 ### Interface section
 In the middle part you find all make targets that are intended for a developer to use in everyday work. Those targets are all `PHONY` which means in makefile language that you can run them, even if a file with their name exists.
 
 ### Helper target section
-Most targets in the interface section can't solve a problem without help. Everything needed to accomplish what the interface defines, will find its place at the button of the makefile. No target here is `PHONY`, because most of them should rerun if a change in a file occur or should only run if a file needs to be created. 
+Most targets in the interface section can't solve a problem without help. Everything needed to be accomplish what the interface defines, will find its place at the button of the makefile. No target here is `PHONY`, because most of them should rerun if a change in a file occurs or should only run if a file needs to be created. 
 
 ## The Development interface
 
 #### Help
-If you just type `make` without anything else additionally, you get the default target of a makefile. For DataWiz this is set to `help` and will print out all targets which are relevant for the work of a new developer or an operator. A closer look within the `makefile` reveals some pretty magical `awk` usage. No worries, you never have to change that and the author of the `makefile` didn't invented it. This one-liner enable a coloured output and was part of the Symfony live slides mention at the beginning. It was slightly modified to allow parsing of all included makefile (MAKELIST contains all files included).
+If you just type `make` without anything else, you get the default target of a makefile. For DataWiz this is set to `help` and will print out all targets (and short explanations) which are relevant for the work of a new developer or an operator. A closer look within the `makefile` reveals some pretty magical `awk` usage. No worries, you never have to change that and the author of the `makefile` didn't invented it. This one-liner enables a coloured output and was part of the Symfony live slides mention at the beginning.
 
 ### General
 
 #### Install
-Todo
+Will install dependencies from `npm` and `composer`. It will also run webpack to create the assets needed.
 
 #### Run
-Todo
+If no Symfony CLI server is running, it will be started. It will also start a watcher to recompile CSS changes and then goes in the background to let you work.
 
 #### Stop
-Todo
+This stops the development server created with `make run`.
 
 #### Status
-Todo
+This will print if the development server and the attached tasks like webpack watchers are running.
 
 #### Logs
-Todo
-
-#### development-instance
-Todo
-
-#### production-instance
-Todo
+Shortcut to look at the logs of the current environment.
 
 #### Clean
-You maybe encounter an error that should not happen, you maybe change the `make install` command and wanna see if you broke something. For this case you need to remove everything done by the previous commands and go back to the files which should be into source control. With this target you accomplish exactly that.
+You maybe encounter an error that should not happen, you maybe change the `make install` command and want to see if you broke something. For this case you need to remove everything done by the previous commands and go back to the files which should be into source control. With this target you accomplish exactly that.
 
-### Symfony
-
-#### Assets
-Here comes the secret of a `makefile`. You can have a target be dependent of another target and in the background, both the run and this target have the same execution. In both cases it will execute `webpack encore` to build the static assets.
-
-#### Database
-TODO
-
-#### Diff
-TODO
-
-#### Migrate
-The same concept applies to this target. Only how `make` identifies if something changed will be different from the previous target.
-
-#### Fixtures
-This is essentially the same as the asset and migration target and needs no more explanation.
-
-### Quality
+### Code Quality
 
 #### Tests
 The simplest target yet. It just runs `phpunit` for you and it has the position of the config file, so your first level in the project is tidy and your test command is short. This target will most likely be split in the future to accomplish a more granular call of test cases.
@@ -68,11 +45,26 @@ The simplest target yet. It just runs `phpunit` for you and it has the position 
 #### Codestyle
 This target will run php-cs-fixer, prettier and stylelint to correct any style fauxpax you maybe make. Prettier has no config, stylelint config is part of the `package.json` and the php-cs-fixer config is currently in `.tools/config`.
 
-#### Analysis
-A static analyzer can help finding semantic errors before you run the code. Thats why we included `psalm` from vimeo as static analyzer. The analyzer is fast enough for the current codebase and should run as part of our githooks.
+### Symfony
 
-#### TBA: default_path
-Sometimes you wish your commands could all be precise one word commands and then reality hits you like a rock. This target could unfortenately not be named much better and will symlink all tool configuration back to their default location. This is a proposed workaround for any contributor that uses tools that rely on the default path of lets say `webpack.config.json`. 
+#### Assets
+Here comes the secret of a `makefile`. You can have a target be dependent of another target and in the background, both the run and this target have the same execution. In both cases it will execute `webpack encore` to build the static assets.
+
+#### Database
+If no database for the current environment exists, create one and apply the current ORM mapping as a schema.
+
+#### Diff
+In production our data needs to be preserved between database changes. You gonna create a Symfony migration with this command for that purpose.
+
+#### Migrate
+A migration **ALWAYS** needs to be modified before you can apply it to production. A default migration just drops and recreates columns. This is a nightmare for production. If you double-checked the migration to work without data-loss, you can apply the migration with this command.
+
+#### Fixtures
+To actually manually test the application in a reproducible way you will need data in your application. Fixtures are dummy data entries to easily get your application working. This command applies the fixtures for DataWiz.
+
+#### Assets
+This simply runs webpack for you.
+
 
 ## Caveats modifying the 'makefile'
 
