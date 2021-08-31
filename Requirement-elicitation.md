@@ -18,12 +18,12 @@ Requirement elicitation is hard and without a requirement engineer in our team, 
 - [x] DataWiz should provide automations for the most used developer tasks within his own codebase.
 - [x] DataWiz must provide different environment profiles like production and development.
 - [x] DataWiz should be able to switch third party integration between every provided environment.
-- [ ] DataWiz must be documented for future contributors
+- [x] DataWiz must be documented for future contributors
 - [ ] DataWiz must administer the application specific access rights within his own data storage.
 - [ ] DataWiz should provide a systematic way to expand certain functionality (Api integration, Input data formats)
 - [ ] DataWiz must provide Api endpoints for basic communication with different services (input and output).
 - [ ] DataWiz must be able to read data encoded from R and SPSS (covering datatypes and missing values).
-- [ ] DataWiz must provide a Single-Sign-on via Keycloak.
+- [x] DataWiz must provide a Single-Sign-on via Keycloak.
 - [x] DataWiz must be reachable over HTTPS.
 - [ ] DataWiz must always fail gracefully, if any third party service is non-reachable.
 - [ ] DataWiz must signal any significant states for the data of the user
@@ -34,8 +34,8 @@ Requirement elicitation is hard and without a requirement engineer in our team, 
 - [x] DataWiz should require minimal input for any desired 'code administration' part.
 - [x] DataWiz should have a single source of truths for all documentations.
 - [ ] DataWiz could support high-availibility.
-- [ ] DataWiz should have loading times for every view under 750ms tested with the internal Symfony profiler.
-- [ ] DataWiz must be maintanable by our operations team with a communicated interface between dev and ops.
+- [x] DataWiz should have loading times for every view under 750ms tested with the internal Symfony profiler.
+- [x] DataWiz must be maintanable by our operations team with a communicated interface between dev and ops.
 - [ ] DataWiz should recover from any outage without human intervention].
 - [ ] DataWiz should display the most important actions a user could take without any scolling.
 
