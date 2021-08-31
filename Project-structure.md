@@ -336,6 +336,34 @@ kernel:
 
 ```
 
-#### Moving `templates` to `source/View/Templates`
+#### Moving the templates directory
 
+You just change the config for the templates. 
 
+```yaml
+# To
+twig:
+    default_path: '%kernel.project_dir%/source/View/Templates'
+    debug: '%kernel.debug%'
+    strict_variables: '%kernel.debug%'
+    exception_controller: null
+```
+
+#### Moving the assets directory
+
+This is not Symfony's business and is done only in your `webpack.config.js`.
+
+```js
+// TO
+.addEntry("app", "./source/View/Assets/Scripts/app.js")
+.addEntry("codebook", "./source/View/Assets/Scripts/app-codebook.js")
+```
+
+### Where are my config files?
+
+All configuration specific for a tool was moved to `.tools/config`.
+To make the current configuration work with default commands for `webpack`, `php-unit`, `php-cs-fixer` and `tailwind` just link those files (i would call it clutter) into the project root. The `makefile` already uses the right parameters to work seamlessly with this configuration.
+
+#### Why have you moved all configuration like this?
+
+This would enable a organisation wide configuration of the most important tools for our software stack. It's just a proof of concept for now, so feel free to revert it if you love a cluttered project root.
