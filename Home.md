@@ -41,12 +41,6 @@ So even with automated workflows, you might need to run `make clear` and `make i
 If you use `npm` in version 7.0.1 you end up with a freezed installation.
 This problem is solved in recent npm versions.
 
-### Your 'pnpm' install fails on my machine. How do i fix it?
-
-The `makefile` expects your `pnpm`installation in `npm root -g`.
-If you install `pnpm`updates using `pnpm` itself, you will may break how the detection works.
-This issue is unfortunately not trivial and the recommend fix is using `pnpm` installed with `npm`.
-
 ### I got an audit alert from 'npm audit', what should i do?
 
 Please open an issue or submit a pull request, if you are able to solve the issue.
@@ -56,9 +50,37 @@ Thank you for keeping our project secure.
 
 Please read the complete explaination in our [wiki](https://github.com/leibniz-psychology/datawiz2/wiki/Project-structure).
 
-### Do i need 'ansible' to contribute?
+### How do i deploy DataWiz?
 
-No, you only need `ansible` if you wanna run our deployment process.
+Like any other Symfony Application. There is no special configuration needed for deployment. You should consider a softlink of all configuration files from `.tools` to prevent error while you run webpack or unit-tests.
+
+### How do i update the DataWiz Dev-Server as an active contributor?
+
+The development server runs like a local instance on your machine. So the webserver is part of the Symfony CLI, but without https. This is done by a local proxy from the zpid IT-services. For this reason you can't log in to the server using the domain name. You would try to login to the proxy. To update the running instance you just cd into the working directory of the DataWiz Repository, then you type `git pull` and then `make run`.  
+
+### How do i debug the Dev-Server?
+
+Like you would debug your local instance. But this statement alone is not very helpful. Consider the following checklist:
+
+- Check the commit hash and for merge conflicts
+- Check the system dependencies for changes
+- Check the applications runs properly on your machine
+- Run `make clean` and `make run`
+- Check if all commands executed by make exit with 0
+    - Check your proper `node_modules`
+    - Check your proper `vendors`
+    - Check your proper `public/build` for assets
+- If you introduce a new external dependency like a database or a cache, you should check the connection to this dependency
+- If you did all the above steps and still can't make it work, consider to reset to the last working commit and introduce each change you make a tiny as possible to isolate any issue that appears
+- If this still not solves the problem, i am out of ideas and you should ask an operator about your specific problem
+    
+### How did you make the Symfony CLI work with the proxy?
+
+The port 443 is redirected to 8000 (default of the Symfony CLI) with an internal command. Shamefully i didn't documented my work here. 
+
+### Webpack watchers don't work on the Dev-Server?
+
+Right. Only the Symfony CLI Webserver runs in the background.
 
 ### I use Microsoft Windows and don't like 'make'! Can you change your project to support contributors on Windows?
 
@@ -83,7 +105,7 @@ Please take a closer look to your annotations.
 Unlike normal php code, most IDE's have problems linting your annotations.
 Without this little cue, a double @ before your `@ORM\Id` can cost you a day of work.
 
-### Did you ever head about SOLID or functional programming? You code would be much better with it!
+### Did you ever heard about SOLID or functional programming? Your code would be much better with it!
 
 Unfornately no. 
 Functional programming provides great benefits, but how you can do it in Php is no match for languages like elm or elixir.
