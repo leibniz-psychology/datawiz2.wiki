@@ -55,3 +55,18 @@ So the same questions can be applied here:
 - How to adapt the service to longer running exports?
 - How to teach an developer/contributor the control-flow if this proposal works?
 - How to translate entity attributes into export data?
+
+### OpenId integration
+
+SSO is really nice, because we don't have to create the basic user management functions.
+It falls flat on its face tho, if we need any custom way of handling user data.
+This could be the case for DataWiz.
+While discussing the DataWiz Domain knowledge, it was mentioned several times, that a user could change their email-adress due to work related changes.
+While this is no problem for the SSO, it could be a problem for the DataWiz export.
+If we have someone documenting a study with `edelgard.H@uni-trier.de` and the export happens after the change of the workplace,
+we may export the study with `edelgard.H@new-university.de` and prevent the common marker for who gets the credit for the publication.
+Under which university the creator worked seemed like a big deal in our meetings.
+If we don't cache this information and just use the SSO data we may disappoint or event offend a minority of the users.
+Therefore the user management in DataWiz should be able to solve this without leaving SSO useless.
+
+
