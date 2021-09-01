@@ -82,4 +82,9 @@ This is especially useful for quick manual tests.
 No more clicking create and typing 1234 as a study name.
 If DataWiz ever sees full functional tests, the fixtures can support those too.
 
+### The codebook service
+
+Codebooks are the most important feature of DataWiz, thats why we implemented them with the least time and without much discussion.
+Yet, the logic to provide codebooks for the user is to complex to be done in a controller.
+All logic about codebooks, including asking for them in the database, manipulating them, creating, updating or deleting them should be done in a service.
 
