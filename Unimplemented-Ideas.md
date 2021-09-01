@@ -88,3 +88,16 @@ Codebooks are the most important feature of DataWiz, thats why we implemented th
 Yet, the logic to provide codebooks for the user is to complex to be done in a controller.
 All logic about codebooks, including asking for them in the database, manipulating them, creating, updating or deleting them should be done in a service.
 
+#### Data transfer object for codebooks
+
+Don't save codebooks in a table.
+Just safe the data you need in a json object and put that in your database.
+You don't even need to manipulate it from within your database.
+
+#### Validation
+
+With all codebooks represented as json for the frontend and as a DTO within Php you can run validation at any point.
+All setter can be transformed into validation methods and prevent invalid codebooks.
+Logic dependend on multiple fields can be outsourced into a validation service.
+This is and should be independend from Symfony's validation.
+
