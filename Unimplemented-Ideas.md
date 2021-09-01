@@ -24,3 +24,34 @@ Additionally to the interface, i would set the `__construct()` to private and fo
 This change is necessary because with annoation for routing, we can't prefix individuell methods as easily as with config files.
 So instead of letting `methodNameCall` and `methodNameAction` run wild together in one controller, we get closer to Symfony's default.
 An `ApiController` just for RESTful or more correctly HTTP supported communication.
+
+### All Data-Import should follow one method pattern and be accessed over one interface
+
+This is a critical and hard to implement idea.
+DataWiz won't stay limited to `csv` and `spss` files in the long term.
+So however we import files, 
+which means for us reading out relevant metadata and fusing this metadata into a codebook, 
+we should follow a set process.
+This can be accomplish in a range of abstraction levels and deciding which abstraction will serve best is the hardest part.
+Ideally all functionally would be collected within an `DataImportService`.
+There a just the essential generic method for importing data into DataWiz for the controller that uses the service.
+Internally the service would require several child service which would be called over events.
+There are many question about how to do this:
+- How to use inhereritance to scaffold the methods of the child services?
+- How to call/create the events?
+- How to adapt the service to longer running imports?
+- How to teach an developer/contributor the control-flow if this proposal works?
+- How to translate import data into entity attributes?
+
+### All Data-Export should be enabled over interfaces and run over one service
+
+This is basically the flipside of the Data-Import.
+There are just different formats.
+While we import `csv` and `spss` and just create codebooks from it, we could create a wide range of exports.
+So the same questions can be applied here:
+- How to use inhereritance to scaffold the methods of the child services?
+- How to call/create the events?
+- How to call/create/unify all the interfaces needed for all the different export formats?
+- How to adapt the service to longer running exports?
+- How to teach an developer/contributor the control-flow if this proposal works?
+- How to translate entity attributes into export data?
