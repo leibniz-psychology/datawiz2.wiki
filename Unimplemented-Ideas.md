@@ -69,4 +69,17 @@ Under which university the creator worked seemed like a big deal in our meetings
 If we don't cache this information and just use the SSO data we may disappoint or event offend a minority of the users.
 Therefore the user management in DataWiz should be able to solve this without leaving SSO useless.
 
+### Better fixtures to save time testing manually
+
+One pillar of DataWiz 2 is how easy new developers can contribute.
+Therefore the whole application can run locally without any vendor software and configuration.
+Thats the default and brings additional perks.
+Tests can be done locally as well.
+And all tests can be setup with fixtures.
+Yes, with enough time, you should make your tests independend from everything, but you most likely don't have that time.
+So you can initialize dummy values for everything in DataWiz and test against them.
+This is especially useful for quick manual tests.
+No more clicking create and typing 1234 as a study name.
+If DataWiz ever sees full functional tests, the fixtures can support those too.
+
 
