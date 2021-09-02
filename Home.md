@@ -10,6 +10,7 @@ If you find any mistakes, please open an issue.
 ## Authors [DataWiz](https://datawiz2.dev.zpid.de) 2
 
 ### Code
+- Ronny Bölter
 - Michael Cremer
 - Florian Grässle
 
@@ -34,9 +35,9 @@ If you find any mistakes, please open an issue.
 
 There is more than one reason for your current working directory state to stop working.
 Please note, that after some commits your temporary data in `var/` becomes incompatible.
-So even with automated workflows, you might need to run `make clear` and `make install` again.
+So even with automated workflows, you might need to run `make clean` and `make install` again.
 
-### Why does 'npm' freezes when using 'make install'?
+### Why does 'npm' freeze when using 'make install'?
 
 If you use `npm` in version 7.0.1 you end up with a freezed installation.
 This problem is solved in recent npm versions.
@@ -46,7 +47,7 @@ This problem is solved in recent npm versions.
 Please open an issue or submit a pull request, if you are able to solve the issue.
 Thank you for keeping our project secure.
 
-### Why did you messed up all Symfony defaults?
+### Why did you mess up all Symfony defaults?
 
 Please read the complete explaination in our [wiki](https://github.com/leibniz-psychology/datawiz2/wiki/Project-structure).
 
