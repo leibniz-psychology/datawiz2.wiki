@@ -1,4 +1,3 @@
-Hello and nice to write for you. 
 This wiki is intended to give you more information about the DataWiz codebase.
 All critical inventions made between january 2020 and december 2021 will be gathered here.
 The purpose of everything you read here, is to guide your understanding of why the code looks a certain way.
