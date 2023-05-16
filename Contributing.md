@@ -41,7 +41,7 @@ If the commit reverts a previous commit, it should begin with `revert: `, follow
 ### Type
 Must be one of the following:
 
-* **build**: Changes that affect the build system or external dependencies (example scopes: yarn)
+* **build**: Changes that affect the build system or external dependencies (example scopes: composer, yarn)
 * **ci**: Changes to our CI configuration files and scripts (example scopes: action, cypress)
 * **docs**: Documentation only changes
 * **feat**: A new feature
